@@ -41,10 +41,11 @@ jobs:
     - name: Build
       run: hugo --minify
 
-    # push the generated content into the `gh-pages` branch.
-    - name: Deploy
-      uses: peaceiris/actions-gh-pages@v4.0.0
+    - name: Upload
+      uses: actions/upload-pages-artifact@v4
       with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_branch: gh-pages
-        publish_dir: ./public
+        path: ./public
+    
+    - name: Deploy
+      id: deployment
+      uses: actions/deploy-pages@v4
