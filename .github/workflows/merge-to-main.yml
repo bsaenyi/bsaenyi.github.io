@@ -1,5 +1,10 @@
 name: Merge to main workflows
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 # run when a commit is pushed to "source" branch
 on:
   push:
